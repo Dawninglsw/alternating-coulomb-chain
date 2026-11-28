@@ -1,0 +1,221 @@
+% REVTeX 4.2, single-column Supplemental Material. Compile twice.
+\documentclass[aps,prl,onecolumn,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\oddz}{Z_{\rm o}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\title{Supplemental Material: Crystallization of alternating Coulomb chains under compression}
+\date{November 28, 2026}
+\maketitle
+
+Let $d_i>0$ be an even-periodic sequence of dimensionless gaps of mean one,
+$S_{i,k}=\sum_{j=0}^{k-1}d_{i+j}$, and $\av{\cdot}$ the average over the
+starting site in the period. In units of $B\rho^q$ the $k$th shell contributes
+$\av{\lambda S_{i,k}^{-p}+(-1)^k S_{i,k}^{-q}}$, with $p>1$, $0<q<p$,
+and $\lambda=(A/B)\rho^{p-q}$. Each bond is counted once. We use increasing
+neighbor order and write $\Delta e_\lambda=e_\lambda(d)-e_\lambda(\mathbf 1)$.
+The odd sum is $\oddz(s)=\sum_{k\ge1,\,k\ {\rm odd}} k^{-s}$ for $s>1$.
+
+\section*{S1. An improved sufficient condition for $q\ge1$}
+Let $b_s(t)=t^{-s}-1+s(t-1)$, $J_{s,k}=\av{b_s(S_{i,k}/k)}$, and
+$D=\av{|d_i-1|}$. Put
+\begin{equation}
+ T=\frac{\oddz(q+1)}{\oddz(p+1)},\qquad \lambda_{\rm H}=\frac{q}{p}T .
+\end{equation}
+We prove that for $1\le q<p$ and $\lambda\ge\lambda_{\rm H}$,
+\begin{equation}
+ \Delta e_\lambda\ge
+ \frac{(\lambda-\lambda_{\rm H})p(p+1)+Tq(p-q)}{8}\,D^2 .
+ \label{eq:refined}
+\end{equation}
+The coefficient is positive at the endpoint. For $q=1$ the condition is
+$(A/B)\rho^{p-1}\ge\pi^2/[8p\oddz(p+1)]$.
+
+The sign of each odd-shell coefficient is needed in the comparison.
+For $s\ge2$, $\oddz(s)\ge1$ and $\log x/x^2$ decreases for $x\ge3$.
+Termwise differentiation and an integral bound give
+\begin{equation}
+ 0<-\frac{d}{ds}\log\oddz(s)\le
+ \sum_{k\ge3,\,k\ {\rm odd}}\frac{\log k}{k^2}
+ \le\frac{\log3}{9}+\frac12\int_3^\infty\frac{\log x}{x^2}\,dx
+ =\frac{\log3}{9}+\frac{\log3+1}{6}<\log3 .
+\end{equation}
+Integration from $q+1$ to $p+1$ yields $1<T<3^{p-q}$.
+Thus $c_k=k^{-q}-Tk^{-p}>0$ at odd $k\ge3$, whereas $c_1=1-T<0$.
+
+Write $h=(q/p)b_p-b_q$. Concavity of $u^{q/p}$ at $u=1$, with
+$u=t^{-p}$, gives $h(t)\ge0$. In each shell
+$\lambda_{\rm H}J_{p,k}=T J_{q,k}+T\av{h(S_{i,k}/k)}$.
+It suffices to show that the total loss in the $J_{q,k}$ terms is at most zero:
+\begin{equation}
+ \sum_{k\ {\rm odd}}c_k J_{q,k}
+ -\sum_{l\ {\rm even}}(l^{-q}+Tl^{-p})J_{q,l}\le0 ,
+ \label{eq:loss}
+\end{equation}
+where all indices are positive. An odd $k\ge3$ window comprises a
+$(k-1)$-window and one gap. Convexity and cyclic averaging imply
+$J_{q,k}\le[(k-1)J_{q,k-1}+J_{q,1}]/k$.
+This uses the adjacent-window decomposition of Ref.~\cite{BKN}, Sec.~3.2,
+with the odd window on the left. After multiplication by $c_k>0$,
+the residual coefficient of $J_{q,k-1}$ is strictly negative because
+$(k-1)c_k/k<(k-1)^{-q}$. The remaining coefficient of $J_{q,1}$ is
+$\sum_{k\ {\rm odd}}c_k/k=\oddz(q+1)-T\oddz(p+1)=0$.
+All regroupings are valid since $S_{i,k}=k+O_d(1)$ and $J_{s,k}=O_d(k^{-2})$.
+This proves Eq.~\eqref{eq:loss}.
+
+At $\lambda_{\rm H}$ at least $T\av{h(d_i)}$ remains from the first shell.
+Increasing $\lambda$ adds at least $(\lambda-\lambda_{\rm H})J_{p,1}$.
+For $t\le1$, $h''(t)\ge q(p-q)$ and $b_p''(t)\ge p(p+1)$.
+Both functions and their first derivatives vanish at one, and both functions
+are nonnegative for all $t>0$. Finally
+$\av{(1-d_i)_+^2}\ge\av{(1-d_i)_+}^2=D^2/4$.
+These estimates prove Eq.~\eqref{eq:refined}, uniformly in the even period.
+
+\section*{S2. Stability of every displacement mode}
+At fixed period $N$, displace site $i$ from $i$ to $i+\epsilon v_i$ with
+$v_{i+N}=v_i$. Each shell is stationary at the uniform chain since
+$\av{v_{i+m}-v_i}=0$. Its Hessian contains the factor
+$\av{(v_{i+m}-v_i)^2}$. For bounded displacements near zero the twice
+differentiated series converges locally uniformly by comparison with
+$\sum_m(m^{-p-2}+m^{-q-2})$. In the inner product
+$\av{\overline{v_i}w_i}$ the eigenvalue for $v_i=e^{\mathrm{i}i\theta}$,
+$\theta=2\pi j/N$, equals
+\begin{align}
+ 2\left[\lambda p(p+1)U_p(\theta)-q(q+1)V_q(\theta)\right],\qquad
+ U_s(\theta)&=\sum_{m=1}^\infty\frac{1-\cos(m\theta)}{m^{s+2}},
+ \nonumber\\
+ V_s(\theta)&=\sum_{m=1}^\infty(-1)^{m+1}\frac{1-\cos(m\theta)}{m^{s+2}} .
+ \label{eq:phonon}
+\end{align}
+The zero mode translates the chain. By symmetry it suffices to compare
+$0<\theta\le\pi$. Let $c=\cos\theta$, $r=e^{-t}$, and use
+$m^{-s-2}=\int_0^\infty t^{s+1}e^{-mt}\,dt/\Gamma(s+2)$.
+The integral of the sum of absolute values is bounded by
+$2\sum_{m\ge1}m^{-s-2}$. Summing the geometric series, the kernels of
+$U_s/(1-c)$ and $V_s/(1-c)$, respectively, are
+\begin{equation}
+ K_+(r,c)=\frac{r(1+r)}{(1-r)(1-2rc+r^2)},\qquad
+ K_-(r,c)=\frac{r(1-r)}{(1+r)(1+2rc+r^2)} .
+\end{equation}
+For $0<r<1$ both are positive. $K_+$ increases strictly with $c$ and
+$K_-$ decreases strictly. Their positive Laplace weights may have different
+exponents. Therefore $U_p/(1-c)$ has its strict minimum and $V_q/(1-c)$
+its strict maximum at $c=-1$. There
+$U_p(\pi)/2=\oddz(p+2)$ and $V_q(\pi)/2=\oddz(q+2)$.
+Every finite even period admits the mode $\pi$. It follows that the
+Hessian is positive semidefinite in all even periods precisely for
+\begin{equation}
+ \lambda\ge\lambda_{\rm d}
+ =\frac{q(q+1)\oddz(q+2)}{p(p+1)\oddz(p+2)} .
+\end{equation}
+For $\lambda>\lambda_{\rm d}$ every nontranslation mode is positive,
+giving a strict local minimum, modulo translation, in each fixed cell.
+At equality the translation and $\pi$ modes span the kernel. For
+$\lambda<\lambda_{\rm d}$ the $\pi$ mode lowers the energy to second order.
+
+Denisov and Denisova gave the Coulomb quadratic energy at arbitrary
+uniform spacing [Ref.~\cite{DD}, Eqs.~(22)--(23)] and studied the spectrum
+at the free equilibrium spacing. Their comparison includes isolated
+dimers and an interval of phonon-stable uniform chains with a lower-energy
+competing structure. Here the cell length is fixed during each comparison
+and the mode comparison holds for every $0<q<p$ admitted above.
+
+\section*{S3. The exact threshold within the two-particle cell}
+For gaps $1-u,1+u$, $|u|<1$, all even-shell distances are fixed.
+An odd shell $k$ has distances $k-u$ and $k+u$ with equal multiplicity.
+Write $\Delta e_\lambda=\lambda H_p(u)-H_q(u)$. The binomial series gives
+\begin{equation}
+ H_s(u)=\sum_{j=1}^\infty a_{s,j}u^{2j},\qquad
+ a_{s,j}=\frac{(s)_{2j}}{(2j)!}\oddz(s+2j),
+\end{equation}
+where $(s)_n=s(s+1)\cdots(s+n-1)$. The centered odd-shell difference
+is $O_{s,u}(k^{-s-2})$ and its even-power coefficients are positive,
+justifying the interchange of the $j$ and $k$ sums.
+The ratio $(q)_{2j}/(p)_{2j}$ strictly decreases with $j$.
+Also $(\log\oddz)''(x)$ is the variance of $\log k$ under the
+probabilities $k^{-x}/\oddz(x)$ on odd positive $k$, for $x>1$.
+Thus $\oddz(q+x)/\oddz(p+x)$ decreases for $q+x>1$.
+It follows that $a_{q,j}/a_{p,j}$ strictly decreases from
+$a_{q,1}/a_{p,1}=\lambda_{\rm d}$. For every $0<|u|<1$,
+\begin{equation}
+ H_q(u)<\lambda_{\rm d}H_p(u).
+\end{equation}
+The uniform chain is the unique minimizer within this cell for
+$\lambda\ge\lambda_{\rm d}$, including the quartically stable endpoint.
+For $\lambda<\lambda_{\rm d}$ the negative quadratic term provides
+arbitrarily small energy-lowering dimerizations.
+
+The same two-site excess arises from the one-component Mie potential
+$A/r^p-B/r^q$, since the change in every even-shell distance is zero.
+For $q>1$, in the normalization $A/B=q/p$ and with $\ell=1/\rho$,
+the critical $\ell^{p-q}$ agrees with Ref.~\cite{BST}, Corollary 3.5,
+Eq.~(3.12). For $q\le1$ the one-component bulk attraction diverges,
+whereas the shellwise difference defining $H_q$ still converges.
+
+\section*{S4. A finite cell below the energy of a phonon-stable crystal}
+Set $p=6$, $q=1$, $\lambda=2/25$ and $N=64$. Use $63$ gaps
+of length $a=15/16$ and one of length $79/16$. Their mean is one.
+For $m=hN+r$, $0\le r<N$, the two possible distances are
+$hN+ra$ and $hN+ra+N(1-a)$ with multiplicities $N-r$ and $r$.
+Put $\delta_{i,m}=S_{i,m}-m$ and $b=\max_{i,0\le r<N}|\delta_{i,r}|$,
+with $S_{i,0}=0$. Then $|\delta_{i,m}|\le b$ and
+$\av{\delta_{i,m}}=0$. Taylor's theorem and the integral test give,
+for an integer cutoff $K>b$ and each $s>0$,
+\begin{equation}
+ 0\le\sum_{m>K}\left[\av{S_{i,m}^{-s}}-m^{-s}\right]
+ \le\frac{s(s+1)b^2}{2}\sum_{m>K}(m-b)^{-s-2}
+ \le\frac{s b^2}{2(K-b)^{s+1}}=:T_s(K).
+\end{equation}
+Let $P_K$ denote the sum of the first $K$ signed energy differences.
+The full energy difference lies between $P_K-T_q(K)$ and
+$P_K+T_q(K)+\lambda T_p(K)$. The program
+\texttt{scripts/check\_chain.py} computes each finite shell with rational
+arithmetic and rounds its two endpoints outwards to a grid of $10^{-18}$
+before addition. With $K=256$ it gives
+\begin{equation}
+ -0.002372213\le\Delta e_{2/25}\le-0.002128193 .
+\end{equation}
+An independent tail estimate uses the original shell order. At even $K$
+the charge tails of both cells are nonpositive, with magnitudes bounded
+by $[a(K+1)]^{-1}$ and $(K+1)^{-1}$, respectively. Their repulsive
+tails are positive and bounded by $\lambda a^{-6}/(5K^5)$ and
+$\lambda/(5K^5)$. Direct summation of the two window multiplicities
+through $K=8192$ then yields $[-0.0023804108,-0.0021281628]$.
+Both intervals certify a strictly negative energy difference. In contrast,
+$0.050077933<\lambda_{\rm d}<0.050077934<2/25$, so all nontranslation
+phonons are stable and every two-site distortion costs energy.
+As a separate spectral check, direct summation of Eq.~\eqref{eq:phonon}
+through $K=1024$ encloses the smallest of the 63 nontranslation
+Hessian eigenvalues in $[0.019556705,0.019564335]$. The script encloses
+the Fourier cosines by repeated algebraic half angles, computes each
+finite sum with rational bounds, and adds an absolute tail of at most
+$4[\lambda pK^{-p-1}+qK^{-q-1}]$.
+As a separate check at $p=2$, $q=1$, $\lambda=1/4$, a cell with gaps
+$7/8,9/8$ has $\Delta e_\lambda\in[-0.004480546,-0.004479587]$
+using $K=128$. Here the dimer mode has negative curvature.
+
+The fixed-density construction also works on the open interval
+$\lambda_{\rm d}<\lambda<\lambda_{\rm v}$ whenever it is nonempty,
+with $\lambda_{\rm v}=q\eta(q)/[p\zeta(p)]$ and
+$\eta(q)=\sum_{k\ge1}(-1)^{k+1}k^{-q}$. The long-cell limit at internal
+spacing $a<1$ is $\lambda\zeta(p)a^{-p}-\eta(q)a^{-q}$ as shown in the
+Letter. Its derivative at $a=1$ is positive below $\lambda_{\rm v}$.
+At $p=6$, $q=1$, $\lambda_{\rm v}=0.1135551\ldots$. The finite witness
+certifies an energy comparison at the same density; the identity of the
+globally minimizing structure throughout this interval remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{BKN} L. B\'etermin, H. Kn\"upfer, and F. Nolte, Note on
+crystallization for alternating particle chains,
+\href{https://doi.org/10.1007/s10955-020-02603-2}{J. Stat. Phys. \textbf{181}, 803 (2020)}.
+\bibitem{DD} S. I. Denisov and E. S. Denisova, Ground state, vibrational
+spectrum, and deterministic transport of a chain of charged particles,
+\href{https://doi.org/10.1103/PhysRevB.68.064301}{Phys. Rev. B \textbf{68}, 064301 (2003)}.
+\bibitem{BST} L. B\'etermin, L. \v{S}amaj, and I. Trav\v{e}nec,
+Equidistant versus bipartite ground states for 1D classical fluids at fixed
+particle density,
+\href{https://doi.org/10.1007/s13324-025-01076-4}{Anal. Math. Phys. \textbf{15}, 88 (2025)}.
+\end{thebibliography}
+\end{document}

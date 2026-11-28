@@ -1,0 +1,30 @@
+name: Verify calculations and build the manuscript
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run reproducibility checks
+        run: |
+          python3 scripts/check_chain.py
+      - name: Install Lean and typesetting tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan zstd latexmk texlive-publishers texlive-latex-extra texlive-fonts-recommended
+      - name: Check the finite algebra in Lean
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          elan run "$(cat lean-toolchain)" lean lean/PaperKernel.lean
+      - name: Compile the manuscript
+        working-directory: paper
+        run: |
+          mkdir -p build
+          latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build letter.tex
+          latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build supplement.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revtex-manuscript
+          path: paper/build/*.pdf

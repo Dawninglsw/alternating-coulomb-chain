@@ -1,0 +1,153 @@
+% Compile with REVTeX 4.2 (two LaTeX passes for cross-references).
+\documentclass[aps,prl,reprint,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\oddz}{Z_{\mathrm o}}
+\begin{document}
+
+\title{Crystallization of alternating Coulomb chains under compression}
+\date{November 28, 2026}
+\begin{abstract}
+How much compression forces a chain of alternating ions to crystallize? For a common repulsion $A/r^p$ and a Coulomb interaction $\pm B/r$, we prove that equal spacing uniquely minimizes the energy at density $\rho$ whenever $(A/B)\rho^{p-1}\geq\pi^2/[8p(1-2^{-p-1})\zeta(p+1)]$, for every $p>1$ and every even period. This establishes the Coulomb extension proposed for this model by B\'etermin, Kn\"upfer, and Nolte. At lower density, opening a void can reduce the energy while every phonon remains stable. For $p=6$ we exhibit an interval with this property and certify a lower-energy 64-site cell at an interior point. The shell comparison and the exact harmonic stability criterion extend to charge interactions $\pm B/r^q$ with $0<q<p$.
+\end{abstract}
+\maketitle
+
+In a stretched ionic chain a long empty interval can open while the remaining bonds contract. The mean density stays fixed, and the final configuration can be far from the uniform lattice even when every infinitesimal displacement costs energy. At larger compression the common short-range repulsion can instead force every bond to have the same length. Proving this against competitors of arbitrary period requires controlling both small and large displacements in a conditionally convergent electrostatic energy.
+
+B\'etermin, Kn\"upfer, and Nolte proved high-density crystallization for a common inverse-power repulsion and an alternating charge interaction with integrable tail $r^{-q}$, $q>1$. After Theorem~2.8 in Ref.~\cite{BKN} they proposed extending their result for model (2.4) to a Coulomb tail, $q=1$. For the same Coulomb Hamiltonian, Denisov and Denisova varied the lattice spacing and found a region in which the harmonically stable crystal has higher energy than separated pairs~\cite{DD}. Here the mean spacing is prescribed, and the comparison allows arbitrarily many particles per cell. It gives both an explicit compression sufficient for crystallization and a fixed-density interval in which a void beats the phonon-stable crystal.
+
+\emph{Energy and scales.} Let $x_i<x_{i+1}$, with $x_{i+N}=x_i+N/\rho$ and $N$ even. Assign charges of alternating sign. For constants $A,B>0$, $p>1$, and $0<q<p$, the pair interaction between sites $i$ and $i+k$ is
+\begin{equation}
+  V_k(r)=A r^{-p}+(-1)^k B r^{-q}.
+\end{equation}
+Write $\av{v}=N^{-1}\sum_{i=1}^N v_i$ for the cell average. Use dimensionless gaps $d_i=\rho(x_{i+1}-x_i)>0$, with $\av{d}=1$, and let $S_{i,k}=\sum_{j=0}^{k-1}d_{i+j}$. Counting each bond once, in units of $B\rho^q$, gives the energy per particle
+\begin{align}
+  e_\lambda(d)&=\sum_{k=1}^{\infty}
+   \av{\lambda S_{i,k}^{-p}+(-1)^k S_{i,k}^{-q}},
+  &\lambda&=\frac{A}{B}\rho^{p-q}.
+  \label{eq:energy}
+\end{align}
+This is half the double-counted physical energy of Ref.~\cite{BKN}, divided by $B\rho^q$. The sums are taken in increasing neighbor index. The repulsive series converges absolutely since $S_{i,k}\ge k\min d$. At each origin $S_{i,k}^{-q}$ decreases to zero, so that the ionic series converges for all $q>0$. Define $\eta(q)=\sum_{k\ge1}(-1)^{k+1} k^{-q}$ in this order. The uniform chain $d=\mathbf{1}$ has energy $e_\lambda(\mathbf{1})=\lambda\zeta(p)-\eta(q)$.
+
+\emph{Crystallization bound.} Write $\oddz(t)=\sum_{k\ {\rm odd},\,k\ge1}k^{-t}=(1-2^{-t})\zeta(t)$ for $t>1$. Define
+\begin{equation}
+ C_{p,q}=\frac{q}{p}\oddz(q+1).
+ \label{eq:upper}
+\end{equation}
+For $\lambda\ge C_{p,q}$ the equidistant chain is the unique minimizer up to translation in every even period. In fact, with $D=\av{|d_i-1|}$,
+\begin{multline}
+ e_\lambda(d)-e_\lambda(\mathbf{1})\\
+ \ge \tfrac18\big[(\lambda-C_{p,q})p(p+1)
+       +\oddz(q+1)q(p-q)\big]D^2 .
+ \label{eq:coercivity}
+\end{multline}
+The positive coefficient at the endpoint controls the \emph{mean} gap deviation even along a sequence of cells with unbounded periods. For $q=1$, Eq.~\eqref{eq:upper} gives the simple condition $(A/B)\rho^{p-1}\ge\pi^2/(8p)$. Keeping the repulsion in more distant shells improves the sufficient coupling to
+\begin{equation}
+ \lambda_{\rm H}=\frac{q\oddz(q+1)}{p\oddz(p+1)}
+ \quad (1\le q<p).
+ \label{eq:coulomb}
+\end{equation}
+For Coulomb interactions its numerator is $\pi^2/8$. Equality at $\lambda_{\rm H}$ suffices for uniqueness.
+
+\emph{Cancellation between neighboring shells.} The excess above the tangent line to $t^{-s}$ at $t=1$ is
+\begin{equation}
+ b_s(t)=t^{-s}-1+s(t-1),\qquad
+ J_{s,k}=\av{b_s(S_{i,k}/k)} .
+\end{equation}
+Convexity gives $J_{s,k}\ge0$. The mean of $S_{i,k}/k$ is one, so the shell excess in the unsigned energy is $k^{-s}J_{s,k}$. Moreover $S_{i,k}=k+O_d(1)$, by periodicity and the mean-gap constraint. Taylor expansion about one gives $J_{s,k}=O_d(k^{-2})$ for each fixed cell. Thus all shell \emph{excesses} are absolutely summable, including for $q\le1$.
+
+Separate the repulsive excess and the energy gained from the charge term by writing
+\begin{align}
+ R_p&=\sum_{k\ge1}k^{-p}J_{p,k}\ \ge J_{p,1},
+ \nonumber\\
+ L_q&=\sum_{k\ge1}(-1)^{k+1}k^{-q}J_{q,k},
+ \qquad \Delta e_\lambda=\lambda R_p-L_q .
+ \label{eq:separate}
+\end{align}
+Equation~(3.1) of Ref.~\cite{BKN} splits an even window into shorter pieces to bound a same-species interaction. Here the longer window is odd, and we apply convexity to its \emph{excess} above uniform spacing. It contains an even window of length $k$ and one further gap. Cyclic averaging gives
+\begin{equation}
+ J_{q,k+1}\le\frac{k}{k+1}J_{q,k}
+                +\frac{1}{k+1}J_{q,1}.
+\end{equation}
+For each even $k\ge2$, subtract its contribution to the alternating sum. Since $k(k+1)^{-q-1}<k^{-q}$, the result is
+\begin{equation}
+ (k+1)^{-q}J_{q,k+1}-k^{-q}J_{q,k}
+ \le (k+1)^{-q-1}J_{q,1}.
+\end{equation}
+Summing and restoring the nearest-neighbor term yields $L_q\le\oddz(q+1)J_{q,1}$. Pairing has gained the extra inverse power of distance required in the Coulomb case.
+
+For $p>q$, $h(t)=(q/p)b_p(t)-b_q(t)$ is nonnegative. Indeed, concavity of $u^{q/p}$ gives $u^{q/p}\le1+(q/p)(u-1)$ at $u=t^{-p}$. Consequently
+\begin{equation}
+ \Delta e_\lambda\ge(\lambda-C_{p,q})J_{p,1}
+                         +\oddz(q+1)\av{h(d_i)} .
+ \label{eq:strong}
+\end{equation}
+For $0<t\le1$, $b_p''(t)\ge p(p+1)$ and
+$h''(t)=q[(p+1)t^{-p-2}-(q+1)t^{-q-2}]\ge q(p-q)$.
+Both functions and their first derivatives vanish at one. Integrating twice bounds each function from below by half its respective curvature bound times $(1-t)^2$ on this interval. Both functions are nonnegative on the full positive axis. Finally $\av{(1-d_i)_+}=D/2$, where $z_+=\max(z,0)$. Jensen's inequality applied to the square in Eq.~\eqref{eq:strong} proves Eq.~\eqref{eq:coercivity}.
+
+For the refinement, put $T=\oddz(q+1)/\oddz(p+1)$ and set $\lambda=qT/p$. The identity $(q/p)b_p=b_q+h$ leaves a nonnegative contribution at least $T\av{h(d_i)}$ and gives $J_{q,k}$ the coefficient $T k^{-p}+(-1)^k k^{-q}$. At shell one this is $T-1$. For $q\ge1$, $T<3^{p-q}$, as follows by integrating $-(\log\oddz)'(s)\le\sum_{n\ge3}n^{-2}\log n\le(1+\log 2)/2<\log 3$ for $s\ge2$. Thus every odd shell $j\ge3$ has a negative coefficient. Splitting it against the preceding even shell as above costs at most $(j^{-q-1}-Tj^{-p-1})J_{q,1}$, since its even-shell share is covered by $(j-1)^{-q}J_{q,j-1}$. The costs sum to $(T-1)J_{q,1}$ by the defining identity for $T$. The retained $h$ term is strictly positive for nonuniform gaps, and increasing $\lambda$ adds a nonnegative multiple of $R_p$. This proves Eq.~\eqref{eq:coulomb}; the Supplemental Material gives the corresponding rigidity estimate~\cite{SM}.
+
+\emph{Two obstructions at lower density.} Define the critical coupling for all even periods by
+\begin{equation}
+ \lambda_*=\sup_{\substack{N\ {\rm even}\\d\ne\mathbf{1}}}\frac{L_q}{R_p},
+ \label{eq:variational}
+\end{equation}
+where the gaps have unit mean and $R_p>0$ by strict convexity. The uniform chain minimizes in every cell exactly when $\lambda\ge\lambda_*$, and is unique when $\lambda>\lambda_*$. Equations~\eqref{eq:upper} and~\eqref{eq:coulomb} bound $\lambda_*$ from above.
+
+First take gaps $1-u,1+u$ with $|u|<1$. All even shells keep their original distances. In odd shells the two possible distances are $k\pm u$. The excess for an unsigned odd-shell power is
+\begin{align}
+ H_s(u)&=\sum_{k\ {\rm odd},\,k\ge1}
+     \left[\tfrac12(k+u)^{-s}+\tfrac12(k-u)^{-s}-k^{-s}\right]
+ \nonumber\\
+ &=\tfrac12 s(s+1)\oddz(s+2)u^2+O(u^4).
+\end{align}
+Taylor's theorem bounds the summed remainder by a constant times $u^4\sum k^{-s-4}$ for $|u|\le1/2$. As $\Delta e_\lambda=\lambda H_p-H_q$, small dimerizations lower the energy when
+\begin{equation}
+ \lambda<\lambda_{\rm d}=
+ \frac{q(q+1)\oddz(q+2)}{p(p+1)\oddz(p+2)}.
+ \label{eq:dimer}
+\end{equation}
+The varying part of the two-site energy agrees with that of a one-component potential $A/r^p-B/r^q$. For $q>1$, Eq.~\eqref{eq:dimer} reproduces Corollary~3.5 of B\'etermin, \v{S}amaj, and Trav\v{e}nec for the Mie normalization~\cite{BST}. For $q\le1$ the one-component comparison concerns the convergent energy \emph{difference}. In a two-site cell the uniform state wins at $\lambda=\lambda_{\rm d}$ even against finite dimerizations, by comparison of the full power series in $u$~\cite{SM}.
+
+\emph{Harmonic spectrum.} The same $\lambda_{\rm d}$ is the exact threshold for positive semidefiniteness against \emph{all} phonons. For a displacement mode of wave number $\theta=2\pi l/N$, the sign of its stiffness is that of
+\begin{equation}
+ \lambda p(p+1)U_p(\theta)-q(q+1)V_q(\theta),
+\end{equation}
+where $U_s=\sum_{k\ge1}(1-\cos k\theta)/k^{s+2}$ and $V_s$ has the additional factor $(-1)^{k+1}$ in each summand. For $0<\theta\le\pi$, divide both by $1-\cos\theta$. A Laplace representation of $k^{-s-2}$ expresses each quotient as a positive average of geometric sums. The unsigned quotient has its minimum at $\pi$ and the alternating quotient its maximum there~\cite{SM}. Their values at $\pi$ are $\oddz(s+2)$. Every finite even cell contains this dimerization mode. The Hessian is positive off translations for $\lambda>\lambda_{\rm d}$, and the uniform chain is then a strict local minimum in each such cell. At $\lambda=\lambda_{\rm d}$ the dimerization mode has zero quadratic stiffness. The two-site power-series argument above addresses this endpoint only for that cell.
+
+For a competing state of long period, choose a fixed $a\in(0,1)$, take $N-1$ gaps equal to $a$, and put the remaining length into a single gap $N-(N-1)a$. At fixed $k<N$, only $k$ of the $N$ windows include the large gap. Hence each shell average tends to its value at the smaller spacing $a$ as $N\to\infty$ through even integers. The unsigned repulsive shells are bounded by $(ka)^{-p}$. For the charge series the alternating-series remainder after shell $K$ is at most $[(K+1)a]^{-q}$ at every origin, uniformly in $N$. The limiting energy therefore equals
+\begin{equation}
+ f(a)=\lambda\zeta(p)a^{-p}-\eta(q)a^{-q}.
+\end{equation}
+If $f'(1)>0$, a small contraction releases energy, and a sufficiently large finite cell realizes the gain at the original density. Thus
+\begin{equation}
+ \lambda_{\rm v}:=\frac{q\eta(q)}{p\zeta(p)}
+ \ \le\lambda_*,
+ \qquad
+ \max(\lambda_{\rm d},\lambda_{\rm v})\le\lambda_*\le C_{p,q}.
+ \label{eq:bracket}
+\end{equation}
+
+For $q\ge1$ the upper bound in Eq.~\eqref{eq:bracket} improves to $\lambda_{\rm H}$. In the Coulomb chain with $p=6$, the three couplings are $\lambda_{\rm d}\simeq0.05008$, $\lambda_{\rm v}\simeq0.11356$, and $\lambda_{\rm H}\simeq0.20552$. Throughout the open interval $(\lambda_{\rm d},\lambda_{\rm v})$ every finite cell is locally stable at equal spacing, yet sufficiently long cells admit a lower-energy configuration. At $\lambda=2/25$ take $63$ gaps of $15/16$ and one of $79/16$. A rational sum of the first 256 shells, with the infinite remainder bounded analytically, gives
+\begin{equation}
+ -0.002373 < e_{2/25}(d)-e_{2/25}(\mathbf 1)<-0.002128 .
+\end{equation}
+The calculation and its tail estimate are given in Ref.~\cite{SM}. This competitor opens a finite gap without encountering a soft harmonic mode at the uniform state. The exact global transition for $p=6,q=1$ remains between $\lambda_{\rm v}$ and $\lambda_{\rm H}$, whereas the phonon threshold is known exactly.
+
+\emph{Preparation.} OpenAI Codex generated the derivation and manuscript. This document is a research draft.
+
+\begin{thebibliography}{9}
+\bibitem{BKN} L. B\'etermin, H. Kn\"upfer, and F. Nolte,
+Note on crystallization for alternating particle chains,
+\href{https://doi.org/10.1007/s10955-020-02603-2}{J. Stat. Phys. \textbf{181}, 803 (2020)}.
+\bibitem{DD} S. I. Denisov and E. S. Denisova,
+Ground state, vibrational spectrum, and deterministic transport of a chain of charged particles,
+\href{https://doi.org/10.1103/PhysRevB.68.064301}{Phys. Rev. B \textbf{68}, 064301 (2003)}.
+\bibitem{BST} L. B\'etermin, L. \v{S}amaj, and I. Trav\v{e}nec,
+Equidistant versus bipartite ground states for 1D classical fluids at fixed particle density,
+\href{https://doi.org/10.1007/s13324-025-01076-4}{Anal. Math. Phys. \textbf{15}, 88 (2025)}.
+\bibitem{SM} See the accompanying Supplemental Material for the refined shell bound, harmonic spectrum, two-site comparison, and finite-cell energy certificate.
+\end{thebibliography}
+\end{document}
